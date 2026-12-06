@@ -10,19 +10,23 @@
 
     <RelativeLayout
         android:id="@+id/head_tag"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
         android:gravity="center_vertical"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:layout_editor_absoluteX="10dp">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/main_logo"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_alignParentStart="true"
-            android:padding="10dp"
+            android:contentDescription="Logo Ăn gì cũng được"
+            android:padding="8dp"
             app:srcCompat="@drawable/main_logo" />
 
         <TextView
@@ -30,199 +34,286 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:layout_toEndOf="@id/main_logo"
-            android:fontFamily="@font/bricolage_grotesque"
-            android:text="Ăn gì đây"
+            android:fontFamily="@font/bricolage_grotesque_bold"
+            android:text="Ăn gì cũng được"
             android:textColor="@color/main_text"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textSize="18sp" />
 
         <ImageButton
             android:id="@+id/btn_setting"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_alignParentEnd="true"
-            android:backgroundTint="#00FFFFFF"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Mở cài đặt"
+            android:padding="12dp"
             android:scaleType="centerInside"
             android:tint="@color/main_text"
             app:srcCompat="@drawable/ic_settings" />
-
     </RelativeLayout>
 
-    <RelativeLayout
-        android:id="@+id/main_decs"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        app:layout_constraintTop_toBottomOf="@id/head_tag"
-        tools:layout_editor_absoluteX="10dp">
-
-        <TextView
-            android:id="@+id/main_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:fontFamily="@font/bricolage_grotesque_bold"
-            android:text="Hôm nay ăn gì?"
-            android:textColor="@color/main_text"
-            android:textSize="38sp" />
-
-        <TextView
-            android:id="@+id/sc_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/main_text"
-            android:layout_marginStart="10dp"
-            android:layout_marginBottom="10dp"
-            android:fontFamily="@font/be_vietnam_pro"
-            android:text="Đừng nghĩ nữa, để mình chọn giúp bạn."
-            android:textColor="@color/second_text"
-            android:textSize="16sp" />
-
-    </RelativeLayout>
-
-    <LinearLayout
-        android:id="@+id/selection"
-        android:layout_width="match_parent"
+    <ScrollView
+        android:id="@+id/main_content"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:orientation="vertical"
-        android:padding="10dp"
-        app:layout_constraintTop_toBottomOf="@id/main_decs"
-        tools:layout_editor_absoluteX="10dp">
-
-        <TextView
-            android:id="@+id/textView4"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/be_vietnam_pro"
-            android:text="Bạn định ăn bữa nào?"
-            android:textColor="@color/main_text"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toTopOf="@id/end_tab"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/head_tag">
 
         <LinearLayout
-            android:id="@+id/time"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp">
 
-            <RadioButton
-                android:id="@+id/rb_sang"
-                android:layout_width="wrap_content"
+            <TextView
+                android:id="@+id/main_text"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Sáng" />
+                android:fontFamily="@font/bricolage_grotesque_bold"
+                android:text="Hôm nay ăn gì?"
+                android:textColor="@color/main_text"
+                android:textSize="40sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/rb_trua"
-                android:layout_width="wrap_content"
+            <TextView
+                android:id="@+id/sc_text"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Trưa" />
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:text="Đừng nghĩ nữa, để mình chọn giúp bạn."
+                android:textColor="@color/second_text"
+                android:textSize="16sp" />
 
-            <RadioButton
-                android:id="@+id/rb_toi"
-                android:layout_width="wrap_content"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/selection"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Tối" />
+                android:layout_marginTop="24dp"
+                app:cardBackgroundColor="@color/second_background"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/view"
+                app:strokeWidth="1dp">
 
-            <RadioButton
-                android:id="@+id/rb_khuya"
-                android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/textView4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:text="Bạn định ăn bữa nào?"
+                        android:textColor="@color/main_text"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rb_sang"
+                            style="@style/FoodFilterRadioButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:text="Sáng"
+                            android:textColor="@color/second_text"
+                            android:textSize="14sp" />
+
+                        <RadioButton
+                            android:id="@+id/rb_trua"
+                            style="@style/FoodFilterRadioButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:text="Trưa"
+                            android:textColor="@color/second_text"
+                            android:textSize="14sp" />
+
+                        <RadioButton
+                            android:id="@+id/rb_toi"
+                            style="@style/FoodFilterRadioButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:text="Tối"
+                            android:textColor="@color/second_text"
+                            android:textSize="14sp" />
+
+                        <RadioButton
+                            android:id="@+id/rb_khuya"
+                            style="@style/FoodFilterRadioButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:text="Khuya"
+                            android:textColor="@color/second_text"
+                            android:textSize="14sp" />
+                    </RadioGroup>
+
+                    <TextView
+                        android:id="@+id/textView5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:text="Bạn thích kiểu món nào?"
+                        android:textColor="@color/main_text"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/type"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rb_any"
+                            style="@style/FoodFilterRadioButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:text="Bất kỳ"
+                            android:textColor="@color/second_text"
+                            android:textSize="14sp" />
+
+                        <RadioButton
+                            android:id="@+id/rb_water"
+                            style="@style/FoodFilterRadioButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:text="Món nước"
+                            android:textColor="@color/second_text"
+                            android:textSize="14sp" />
+
+                        <RadioButton
+                            android:id="@+id/rb_non_water"
+                            style="@style/FoodFilterRadioButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:text="Món khô"
+                            android:textColor="@color/second_text"
+                            android:textSize="14sp" />
+
+                        <RadioButton
+                            android:id="@+id/rb_rice"
+                            style="@style/FoodFilterRadioButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:text="Cơm"
+                            android:textColor="@color/second_text"
+                            android:textSize="14sp" />
+                    </RadioGroup>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <RelativeLayout
+                android:id="@+id/btn_random"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="16dp"
+                android:gravity="center">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageButton
+                        android:id="@+id/imageButton4"
+                        android:layout_width="190dp"
+                        android:layout_height="190dp"
+                        android:backgroundTint="#00FFFFFF"
+                        android:contentDescription="Chọn món ngẫu nhiên"
+                        android:scaleType="centerCrop"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/ic_radio" />
+
+                    <ImageView
+                        android:id="@+id/imageView"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:contentDescription="Xúc xắc"
+                        android:padding="8dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/ic_dice" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/textView6"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Khuya" />
+                android:layout_marginTop="-2dp"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
+                android:text="Gần đây: chưa có lựa chọn"
+                android:textColor="@color/second_text"
+                android:textSize="13sp" />
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/textView5"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/be_vietnam_pro"
-            android:text="Bạn thích bữa ăn loại nào?"
-            android:textColor="@color/main_text"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <LinearLayout
-            android:id="@+id/type"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <RadioButton
-                android:id="@+id/rb_any"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Bất kỳ" />
-
-            <RadioButton
-                android:id="@+id/rb_water"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Nước" />
-
-            <RadioButton
-                android:id="@+id/rb_non_water"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Khô" />
-
-            <RadioButton
-                android:id="@+id/rb_rice"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Cơm" />
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <RelativeLayout
-        android:id="@+id/btn_random"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:gravity="center"
-        app:layout_constraintBottom_toTopOf="@id/view"
-        app:layout_constraintTop_toBottomOf="@id/selection"/>
-
-    <TextView
-        android:id="@+id/textView6"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:layout_marginStart="10dp"
-        android:text="Gần đây: any any any"
-        app:layout_constraintBottom_toTopOf="@id/view"
-        app:layout_constraintStart_toStartOf="parent" />
+    </ScrollView>
 
     <View
         android:id="@+id/view"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="1dp"
         android:background="@color/view"
-        app:layout_constraintBottom_toTopOf="@id/end_tab" />
+        app:layout_constraintBottom_toTopOf="@id/end_tab"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <LinearLayout
         android:id="@+id/end_tab"
-        android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_width="0dp"
+        android:layout_height="84dp"
         android:background="@color/second_background"
         android:gravity="center"
         android:orientation="horizontal"
-        android:padding="10dp"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        tools:layout_editor_absoluteX="10dp">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <LinearLayout
             android:id="@+id/random"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
@@ -230,10 +321,13 @@
 
             <ImageButton
                 android:id="@+id/imageButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:backgroundTint="#00FFFFFF"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Quay món"
+                android:padding="8dp"
                 android:scaleType="fitCenter"
+                android:tint="@color/main_text"
                 app:srcCompat="@drawable/ic_dice" />
 
             <TextView
@@ -241,28 +335,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
                 android:text="Quay"
-                android:textAlignment="center"
-                android:textSize="16sp"
+                android:textColor="@color/main_text"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/my_list"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
 
             <ImageButton
                 android:id="@+id/imageButton2"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:backgroundTint="#00FFFFFF"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Món của tôi"
+                android:padding="8dp"
                 android:scaleType="fitCenter"
+                android:tint="@color/second_text"
                 app:srcCompat="@drawable/ic_list" />
 
             <TextView
@@ -270,15 +366,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
                 android:text="Món của tôi"
-                android:textAlignment="center"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textColor="@color/second_text"
+                android:textSize="13sp" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/history"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
@@ -286,10 +382,13 @@
 
             <ImageButton
                 android:id="@+id/imageButton3"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:backgroundTint="#00FFFFFF"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Lịch sử"
+                android:padding="8dp"
                 android:scaleType="fitCenter"
+                android:tint="@color/second_text"
                 app:srcCompat="@drawable/ic_history" />
 
             <TextView
@@ -297,11 +396,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
                 android:text="Lịch sử"
-                android:textAlignment="center"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
+                android:textColor="@color/second_text"
+                android:textSize="13sp" />
         </LinearLayout>
     </LinearLayout>
 
